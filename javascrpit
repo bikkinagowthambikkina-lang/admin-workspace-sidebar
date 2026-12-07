@@ -1,0 +1,362 @@
+
+let sidebar = document.getElementById("sidebar");
+
+let collapseBtn = document.getElementById("collapseBtn");
+
+let workspaceBtn = document.getElementById("workspaceSwitcher");
+
+let workspaceMenu = document.getElementById("workspaceDropdown");
+
+let workspaceName = document.getElementById("workspaceName");
+
+let workspaceAvatar = document.getElementById("workspaceAvatar");
+
+let sidebarNav = document.getElementById("sidebarNav");
+
+let mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+let mobileCloseBtn = document.getElementById("mobileCloseBtn");
+
+let sidebarOverlay = document.getElementById("sidebarOverlay");
+
+let activePageTitle = document.getElementById("activePageTitle");
+
+let activePageDescription = document.getElementById("activePageDescription");
+
+let breadcrumbPage = document.getElementById("breadcrumbPage");
+
+let newProjectBtn = document.getElementById("newProjectBtn");
+
+let logoutBtn = document.getElementById("logoutBtn");
+
+let createWorkspace = document.getElementById("createWorkspace");
+
+
+// Sidebar collapse
+
+if (localStorage.getItem("sidebar") == "closed") {
+    sidebar.classList.add("collapsed");
+}
+
+collapseBtn.onclick = function() {
+
+    sidebar.classList.toggle("collapsed");
+
+    if (sidebar.classList.contains("collapsed")) {
+        localStorage.setItem("sidebar", "closed");
+    } else {
+        localStorage.setItem("sidebar", "open");
+    }
+
+};
+
+
+// Workspace dropdown
+
+workspaceBtn.onclick = function() {
+
+    workspaceMenu.classList.toggle("show");
+
+};
+
+
+// Change workspace
+
+let workspaceOptions = document.querySelectorAll(".workspace-option");
+
+workspaceOptions.forEach(function(option) {
+
+    option.onclick = function() {
+
+        workspaceName.innerText = option.dataset.workspace;
+
+        workspaceAvatar.innerText = option.dataset.initial;
+
+        workspaceMenu.classList.remove("show");
+
+    };
+
+});
+
+
+// Create workspace
+
+createWorkspace.onclick = function() {
+
+    let name = prompt("Enter workspace name");
+
+    if (name != null && name.trim() != "") {
+
+        workspaceName.innerText = name;
+
+        workspaceAvatar.innerText = name.charAt(0).toUpperCase();
+
+        workspaceMenu.classList.remove("show");
+
+    }
+
+};
+
+
+// Navigation menu
+
+let menu = [
+
+    {
+        title: "MENU",
+        items: [
+            {
+                name: "Overview",
+                icon: "ri-home-line"
+            },
+            {
+                name: "Projects",
+                icon: "ri-folder-line",
+                children: ["All Projects", "My Projects"]
+            },
+            {
+                name: "Tasks",
+                icon: "ri-task-line",
+                children: ["My Tasks", "Completed Tasks"]
+            }
+        ]
+    },
+
+    {
+        title: "WORKSPACE",
+        items: [
+            {
+                name: "Team Members",
+                icon: "ri-team-line"
+            },
+            {
+                name: "Messages",
+                icon: "ri-message-line"
+            },
+            {
+                name: "Files",
+                icon: "ri-file-line"
+            }
+        ]
+    },
+
+    {
+        title: "PREFERENCES",
+        items: [
+            {
+                name: "Settings",
+                icon: "ri-settings-3-line"
+            },
+            {
+                name: "Help",
+                icon: "ri-question-line"
+            }
+        ]
+    }
+
+];
+
+
+// Show navigation menu
+
+menu.forEach(function(group) {
+
+    let heading = document.createElement("p");
+
+    heading.className = "nav-group-title";
+
+    heading.innerText = group.title;
+
+    sidebarNav.appendChild(heading);
+
+
+    group.items.forEach(function(item) {
+
+        let button = document.createElement("button");
+
+        button.className = "nav-link";
+
+        button.innerHTML =
+            "<i class='" + item.icon + "'></i>" +
+            "<span>" + item.name + "</span>";
+
+        sidebarNav.appendChild(button);
+
+
+        if (item.children) {
+
+            let arrow = document.createElement("i");
+
+            arrow.className = "ri-arrow-down-s-line nav-arrow";
+
+            button.appendChild(arrow);
+
+
+            let childMenu = document.createElement("div");
+
+            childMenu.className = "nav-children";
+
+            sidebarNav.appendChild(childMenu);
+
+
+            item.children.forEach(function(child) {
+
+                let childButton = document.createElement("button");
+
+                childButton.className = "nav-child";
+
+                childButton.innerText = child;
+
+                childMenu.appendChild(childButton);
+
+
+                childButton.onclick = function() {
+
+                    changePage(child);
+
+                };
+
+            });
+
+
+            button.onclick = function() {
+
+                childMenu.classList.toggle("open");
+
+                let opened = childMenu.classList.contains("open");
+
+                button.setAttribute("aria-expanded", opened);
+
+            };
+
+        } else {
+
+            button.onclick = function() {
+
+                changePage(item.name);
+
+            };
+
+        }
+
+    });
+
+});
+
+
+// Change page
+
+function changePage(page) {
+
+    activePageTitle.innerText = page;
+
+    activePageDescription.innerText =
+        "You are viewing " + page + " page.";
+
+    breadcrumbPage.innerText = page;
+
+
+    let buttons = document.querySelectorAll(".nav-link, .nav-child");
+
+    buttons.forEach(function(button) {
+
+        button.classList.remove("active");
+
+        if (button.innerText.trim() == page) {
+
+            button.classList.add("active");
+
+        }
+
+    });
+
+    sidebar.classList.remove("mobile-open");
+
+    sidebarOverlay.classList.remove("show");
+
+}
+
+
+// New project
+
+newProjectBtn.onclick = function() {
+
+    changePage("Projects");
+
+};
+
+
+// Mobile menu open
+
+mobileMenuBtn.onclick = function() {
+
+    sidebar.classList.add("mobile-open");
+
+    sidebarOverlay.classList.add("show");
+
+};
+
+
+// Mobile menu close
+
+mobileCloseBtn.onclick = function() {
+
+    sidebar.classList.remove("mobile-open");
+
+    sidebarOverlay.classList.remove("show");
+
+};
+
+
+// Click overlay to close
+
+sidebarOverlay.onclick = function() {
+
+    sidebar.classList.remove("mobile-open");
+
+    sidebarOverlay.classList.remove("show");
+
+};
+
+
+// Logout
+
+logoutBtn.onclick = function() {
+
+    alert("You have logged out.");
+
+};
+
+
+// Close workspace menu
+
+document.addEventListener("click", function(event) {
+
+    if (!workspaceBtn.contains(event.target) &&
+        !workspaceMenu.contains(event.target)) {
+
+        workspaceMenu.classList.remove("show");
+
+    }
+
+});
+
+
+// Open page from shortcuts
+
+let shortcuts = document.querySelectorAll(".shortcut-list button");
+
+shortcuts.forEach(function(button) {
+
+    button.onclick = function() {
+
+        changePage(button.dataset.page);
+
+    };
+
+});
+
+
+// Start with overview
+
+changePage("Overview");

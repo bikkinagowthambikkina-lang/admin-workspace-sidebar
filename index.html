@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Admin Sidebar</title>
+
+    <meta name="description" content="Modern Admin Workspace Sidebar">
+    <meta name="author" content="MetaSkillGroup">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebarOverlay"></div>
+
+    <div class="app-container">
+
+        <aside id="sidebar">
+
+            <h2>My Workspace</h2>
+
+            <div>
+                <h3>Workspace Switcher</h3>
+
+                <button id="workspaceSwitcher">
+                    <span id="workspaceAvatar">A</span>
+                    <span id="workspaceName">Acme Studio</span>
+                    <i class="ri-arrow-down-s-line"></i>
+                </button>
+
+                <div id="workspaceDropdown">
+
+                    <p>Switch Workspace</p>
+
+                    <button class="workspace-option" data-workspace="Acme Studio" data-initial="A">
+                        Acme Studio
+                    </button>
+
+                    <button class="workspace-option" data-workspace="Design Hub" data-initial="D">
+                        Design Hub
+                    </button>
+
+                    <button class="workspace-option" data-workspace="Startup Labs" data-initial="S">
+                        Startup Labs
+                    </button>
+
+                    <button id="createWorkspace">
+                        Create Workspace
+                    </button>
+
+                </div>
+            </div>
+
+            <button id="collapseBtn">
+                Collapse Sidebar
+            </button>
+
+            <nav id="sidebarNav">
+
+            </nav>
+
+            <section>
+                <h2>User Profile</h2>
+
+                <div>GB</div>
+                <p>Gowtham Bikkina</p>
+                <p>Admin User</p>
+                <p>admin@example.com</p>
+
+                <span>Pro Plan</span>
+
+                <button id="logoutBtn">
+                    Logout
+                </button>
+            </section>
+
+        </aside>
+
+        <main>
+
+            <header>
+
+                <button id="mobileMenuBtn">
+                    <i class="ri-menu-line"></i>
+                </button>
+
+                <button id="mobileCloseBtn">
+                    Close Sidebar
+                </button>
+
+                <h2>Workspace Dashboard</h2>
+
+                <p id="breadcrumbPage">Overview</p>
+
+                <button>
+                    <i class="ri-search-line"></i>
+                </button>
+
+                <button>
+                    <i class="ri-notification-3-line"></i>
+                </button>
+
+                <div>GB</div>
+
+            </header>
+
+            <section>
+
+                <h1>My Admin Dashboard</h1>
+
+                <p>Welcome back, Gowtham!</p>
+
+                <p id="pageDescription">
+                    Here's what's happening in your workspace today.
+                </p>
+
+                <button id="newProjectBtn">
+                    New Project
+                </button>
+
+            </section>
+
+            <section>
+
+                <h2>Dashboard Overview</h2>
+
+                <h3 id="activePageTitle">Overview</h3>
+
+                <p id="activePageDescription">
+                    Your dashboard is ready.
+                </p>
+
+            </section>
+
+            <section>
+
+                <div>
+                    <h3>Total Projects</h3>
+                    <p>24</p>
+                    <span>12% this month</span>
+                </div>
+
+                <div>
+                    <h3>Team Members</h3>
+                    <p>12</p>
+                    <span>8% this month</span>
+                </div>
+
+                <div>
+                    <h3>Tasks Completed</h3>
+                    <p>156</p>
+                    <span>18% this month</span>
+                </div>
+
+                <div>
+                    <h3>Storage Used</h3>
+                    <p>68%</p>
+                    <span>Of 100 GB available</span>
+                </div>
+
+            </section>
+
+            <section>
+
+                <h2>Recent Activity</h2>
+
+                <div>
+                    <h3>Project Updated</h3>
+                    <p>Website redesign was updated</p>
+                    <span>2 min ago</span>
+                </div>
+
+                <div>
+                    <h3>New Team Member</h3>
+                    <p>Someone joined your workspace</p>
+                    <span>1 hour ago</span>
+                </div>
+
+                <div>
+                    <h3>Task Completed</h3>
+                    <p>Dashboard design was completed</p>
+                    <span>3 hours ago</span>
+                </div>
+
+                <div>
+                    <h3>File Uploaded</h3>
+                    <p>New project files were uploaded</p>
+                    <span>Yesterday</span>
+                </div>
+
+            </section>
+
+            <section>
+
+                <h2>Quick Actions</h2>
+
+                <div>
+                    <button data-page="Projects">
+                        Create Project
+                    </button>
+
+                    <p>Start a new project</p>
+                </div>
+
+                <div>
+                    <button data-page="Team Members">
+                        Invite Members
+                    </button>
+
+                    <p>Grow your team</p>
+                </div>
+
+                <div>
+                    <button data-page="Settings">
+                        Settings
+                    </button>
+
+                    <p>Manage preferences</p>
+                </div>
+
+            </section>
+
+            <footer>
+                <p>Copyright 2026 My Admin Dashboard</p>
+                <p>Made for modern teams.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
